@@ -65,6 +65,12 @@ function buildEntry(): string {
 
 const entry = buildEntry();
 
+// The judge reads /output/entry.txt and requires 1–600 chars; fail loudly
+// in the sandbox instead of silently writing an out-of-gate entry.
+if (entry.length < 1 || entry.length > 600) {
+  throw new Error(`entry length ${entry.length} outside the 1–600 char gate`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
 console.log(`Wrote /output/entry.txt (${entry.length} chars)`);
